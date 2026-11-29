@@ -32,7 +32,7 @@ test('active Sonnet migration retains bounded search and records only sanitized 
   let sent,logs=[];
   const handler=vm.runInNewContext(source,{MICHIGAN_CITIES:[{...city,name:city.city,zip:'48706'}],US_CITIES:[],buildZipMap:()=>({}),ToolState:class{async get(){return null}},fallbackPlan,validPlan,validGenerated,validGeneratedCache,inspectProvider,evidenceNotice,lookupPostal,hasStateConflict,resolveReference,Date,AbortSignal,process:{env:{ANTHROPIC_API_KEY:'fixture-key'}},console:{warn:x=>logs.push(JSON.parse(x))},fetch:async(url,options)=>{sent=JSON.parse(options.body);return {ok:false,status,json:async()=>({error:{message:'sensitive provider text'}})}}});
   const res={status(n){this.code=n;return this},json(body){this.body=body;return this}};await handler({method:'POST',body:{address:'1 Test Street, Bay City, MI 48706'}},res);
-  assert.equal(res.code,200);assert.equal(res.body.degraded,true);assert.equal(sent.model,'claude-sonnet-5-5');assert.equal(sent.output_config.effort,'low');assert.equal(sent.max_tokens,3000);assert.equal(sent.tools[0].max_uses,3);assert.deepEqual(logs,[{event:'lawn-plan-provider-fallback',reason:expected,status}]);
+  assert.equal(res.code,200);assert.equal(res.body.degraded,true);assert.equal(sent.model,'claude-sonnet-5-5');assert.equal(sent.output_config.effort,'low');assert.equal(sent.max_tokens,3000);assert.equal(sent.tools[0].max_uses,3);assert.equal(sent.tool_choice.type,'auto');assert.deepEqual(sent.tools[0].allowed_callers,['direct']);assert.match(sent.system,/actually use the web_search tool/);assert.equal(sent.thinking.type,'between_tools');assert.deepEqual(logs,[{event:'lawn-plan-provider-fallback',reason:expected,status}]);
  }
 });
 
@@ -90,8 +90,30 @@ test('actual handler falls back, accepts recovery, and reuses only the bounded n
   return {ok:true,json:async()=>packet({...generated(),address:'invented',shareSlug:'invented',tasks:generated().tasks.map(x=>({...x,product:'Unverified brand'}))})};
  }});
  const run=async()=>{const res={setHeader(k,v){assert.equal(v,'no-store')},status(n){this.code=n;return this},json(body){this.body=body;return this}};await handler({method:'POST',body:{address:'1 Private Street, Bay City MI 48706'}},res);assert.equal(res.code,200);return res.body};
- stored=generated();const fail=await run();assert.equal(fail.degraded,true);assert.equal(fail.plan.mode,'regional-fallback');assert.equal(logs.at(-1).reason,'no-search-evidence');
+ stored=generated();const fail=await run();assert.equal(fail.degraded,true);assert.equal(fail.plan.mode,'regional-fallback');assert.equal(logs.at(-1).reason,'no-search-evidence');assert.equal(logs.at(-1).diagnostics.searchCalls,0);assert.equal(logs.at(-1).diagnostics.resultBlocks,0);
  mode='http-error';assert.equal((await run()).degraded,true);assert.equal(logs.at(-1).reason,'rate-or-spend-limit');
  mode='ok';const good=await run();assert.equal(good.plan.mode,'generated-regional');assert.equal(good.plan.searchResults,1);assert.equal(good.plan.address,undefined);assert.equal(good.plan.shareSlug,undefined);assert.ok(good.plan.tasks.every(t=>t.product===null));assert.match(good.plan.evidenceNotice,/not independently verified/);
  assert.equal((await run()).cached,true);assert.equal(calls,3);
+});
+
+test('search diagnostics distinguish skipped tool, empty response, malformed result and provider error without private text',()=>{
+ const base={stop_reason:'end_turn',usage:{server_tool_use:{web_search_requests:0}}};
+ const call={type:'server_tool_use',name:'web_search',id:'private-id',input:{query:'private query'}};
+ const skipped=inspectProvider({...base,content:[{type:'text',text:'private text'}]});
+ assert.equal(skipped.reason,'no-search-evidence');
+ assert.deepEqual(skipped.diagnostics,{stop:'end_turn',searchRequests:0,searchCalls:0,resultBlocks:0,resultEntries:0,acceptedUrls:0,emptyBlocks:0,malformedBlocks:0,errorCodes:[]});
+ const searched={...base,usage:{server_tool_use:{web_search_requests:1}}};
+ const empty=inspectProvider({...searched,content:[call,{...search,content:[]}]});
+ assert.equal(empty.diagnostics.searchCalls,1);assert.equal(empty.diagnostics.searchRequests,1);assert.equal(empty.diagnostics.emptyBlocks,1);
+ const rejected=inspectProvider({...searched,content:[call,{...search,content:[{type:'web_search_result',url:'http://private.example'}]}]});
+ assert.equal(rejected.diagnostics.resultEntries,1);assert.equal(rejected.diagnostics.acceptedUrls,0);
+ const malformed=inspectProvider({...searched,content:[call,{...search,content:{private:'private payload'}}]});
+ assert.equal(malformed.diagnostics.malformedBlocks,1);
+ const error=inspectProvider({...searched,content:[call,{...search,content:{type:'web_search_tool_result_error',error_code:'too_many_requests',message:'private error'}}]});
+ assert.equal(error.reason,'web-search-unavailable');assert.deepEqual(error.diagnostics.errorCodes,['too_many_requests']);
+ const unknown=inspectProvider({...searched,stop_reason:'private stop',content:[{...search,content:{type:'web_search_tool_result_error',error_code:'private code'}}]});
+ assert.equal(unknown.diagnostics.stop,'unknown');assert.deepEqual(unknown.diagnostics.errorCodes,['unknown']);
+ for(const x of [skipped,empty,rejected,malformed,error,unknown])assert.doesNotMatch(JSON.stringify(x),/private/);
+ assert.equal(inspectProvider({...searched,stop_reason:'pause_turn',content:[call,search]}).reason,'incomplete-model-response');
+ assert.deepEqual(inspectProvider({...searched,content:[call,search]}),{searchResults:1});
 });
