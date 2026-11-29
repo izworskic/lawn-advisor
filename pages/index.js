@@ -81,7 +81,7 @@ export default function HomePage() {
                 name: "How often should I update my lawn plan?",
                 acceptedAnswer: {
                   "@type": "Answer",
-                  text: "Plans refresh weekly to account for changing weather and seasonal shifts. For best results, generate a new plan at the start of each season.",
+                  text: "Generated regional drafts may be cached for up to seven days. They do not establish current weather or actual property conditions; check local conditions before acting.",
                 },
               },
               {
@@ -223,7 +223,7 @@ export default function HomePage() {
               { icon: "📍", title: "Your Postal Locality", desc: "Your ZIP identifies a postal locality, not a parcel or measured conditions. Regional estimates are shown only where a city reference is available." },
               { icon: "🌾", title: "Typical Regional Grasses", desc: "Kentucky bluegrass, fine fescue and tall fescue respond differently to care. Identify your own grass before choosing a treatment." },
               { icon: "🌦️", title: "Regional Weather Context", desc: "Regional weather can inform planning. Check current conditions, soil moisture and local restrictions before acting." },
-              { icon: "📅", title: "12-Month Calendar", desc: "A regional calendar when a city reference is available. Actual seasonal timing and frost dates can differ." },
+              { icon: "📅", title: "12-Month Calendar", desc: "An indicative regional calendar when a generated draft is available. Actual seasonal timing and frost dates can differ." },
             ].map((f, i) => (
               <div key={i} className="card" style={{ textAlign: "center" }}>
                 <div style={{ fontSize: 40, marginBottom: 16 }}>{f.icon}</div>
@@ -265,7 +265,7 @@ export default function HomePage() {
       {/* Authority / About */}
       <section style={{ padding: "64px 24px", background: "#fff" }}>
         <div className="container-narrow">
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: 48, alignItems: "center" }}>
+          <div className="lawn-about-grid">
             <div>
               <div className="section-label">About This Resource</div>
               <h2 style={{ fontFamily: "var(--font-display)", fontSize: 28, color: "var(--green-dark)", margin: "10px 0 16px" }}>
@@ -292,7 +292,7 @@ export default function HomePage() {
               {[
                 "Regional hardiness zone estimates where available",
                 "Typical city soil references; confirm with a soil test",
-                "Regional weather context when available",
+                "Check current local weather separately",
                 "MSU Extension turfgrass research",
                 "Regional frost-date estimates",
                 "Optional product links; check the label before use",
