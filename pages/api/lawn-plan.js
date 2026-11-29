@@ -2,7 +2,7 @@ import { lookupPostal, hasStateConflict, resolveReference } from "../../lib/post
 import { ToolState } from '../../lib/tool-state.cjs';
 import { MICHIGAN_CITIES } from "../../data/michigan-cities";
 import { US_CITIES, buildZipMap } from "../../data/us-cities";
-import { fallbackPlan, validPlan, evidenceNotice } from "../../lib/lawn-plan-evidence.cjs";
+import { fallbackPlan, validPlan, validGenerated, validGeneratedCache, inspectProvider, evidenceNotice } from "../../lib/lawn-plan-evidence.cjs";
 
 // Combined ZIP lookup: Michigan data first (more detailed), then national
 const _zipMap = buildZipMap();
@@ -64,7 +64,7 @@ function stripCitations(value) {
   }
   if (Array.isArray(value)) return value.map(stripCitations);
   if (value && typeof value === "object") {
-    const out = {};
+    const out = Object.create(null);
     for (const k of Object.keys(value)) out[k] = stripCitations(value[k]);
     return out;
   }
@@ -87,7 +87,7 @@ REGIONAL CITY REFERENCE ESTIMATES (not measurements or verified property facts):
 - Location: ${verified.city}, ${verified.state}
 - Regional challenges: ${verified.challenges}
 
-Use web search for dated regional weather and reliable local Extension guidance. Treat all weather, climate and grass type as regional context. Never infer shade, drainage, elevation, water proximity, soil condition or actual species at a property. Recommend checking actual conditions first. Do not give definitive product or pesticide application instructions without label and local guidance.
+Use web search for reliable local Extension guidance. This is a conditional planning draft, not a verified current weather report. Do not report live weather or numerical weather/soil readings. Treat climate and grass type as regional context. Never infer shade, drainage, elevation, water proximity, soil condition or actual species at a property. Recommend checking actual conditions first. Do not give definitive product or pesticide application instructions without label and local guidance.
 `;
 
   return `You are a turfgrass agronomy guide providing conditional regional lawn planning guidance.
@@ -112,10 +112,10 @@ Then output a single JSON object. Output only the JSON, no introduction or expla
   "tasks": [
     {
       "category": "fertilize",
-      "title": "Apply Pre-Emergent Fertilizer",
-      "detail": "Detailed instructions for this zone and grass type. Include rate, soil temp trigger, and local timing.",
-      "timing": "This week",
-      "product": "Scotts Turf Builder Halts Crabgrass Preventer",
+      "title": "Check soil and turf growth before choosing a treatment",
+      "detail": "Conditional regional planning steps and what to confirm with Extension and the product label.",
+      "timing": "Before acting",
+      "product": null,
       "month": 3
     }
   ],
@@ -134,13 +134,14 @@ Rules:
 - calendar: full 12-month cycle, month is 0-indexed (0 = January), matched to this zone's growing season
 - season must be one of: spring, summer, fall, winter
 - category must be one of: fertilize, mow, water, overseed, aerate, weed, winterize
-- product must be a real Amazon-searchable product name
+- product must be null. Do not invent product names, chemical rates, application dates or present any treatment as necessary without site evidence.
 - zone in output must match the regional reference if available. Do not claim an unmeasured property condition is known. Distinguish forecasts, regional estimates and actual measurements. Do not apply fertilizer to dormant turf, frozen or saturated ground; follow local extension and label guidance.
 - DO NOT include any citation tags, footnote markers, or reference numbers in any string values. No <cite>, no [1], no source markers. Plain prose only.
 - Output only the JSON object`;
 }
 
 export default async function handler(req, res) {
+  res.setHeader?.("Cache-Control", "no-store");
   if (req.method !== "POST") return res.status(405).json({ error: "Method not allowed" });
 
   const { address } = req.body || {};
@@ -160,25 +161,25 @@ export default async function handler(req, res) {
   const { reference: verified, scope } = resolveReference(postal, _zipMap);
   const locality = `${postal.city}, ${postal.state} ${zip}`;
   const geoNotice = scope === "zip-reference" ? "Existing city reference for this ZIP." : scope === "city-reference" ? "Existing same-city reference; not specific to this ZIP." : "Postal locality only; no detailed agronomic city reference.";
-  const notice = evidenceNotice + " " + geoNotice;
+  const notice = evidenceNotice + " " + geoNotice + " AI-generated regional planning draft; search results were returned, but individual claims and source freshness are not independently verified. This is not a current weather report.";
   if (!verified) {
     const plan = fallbackPlan(postal, new Date());
-    return res.status(200).json({ plan: { ...plan, location: locality, evidenceNotice: notice + " Showing general checks only; local climate and growing conditions are not established." }, degraded: true, geography: scope });
+    return res.status(200).json({ plan: { ...plan, mode: "regional-fallback", location: locality, evidenceNotice: plan.evidenceNotice + " " + geoNotice + " Showing general checks only; local climate and growing conditions are not established." }, degraded: true, geography: scope });
   }
 
   // Cache regional ZIP context only; never send a street address to the model.
   const week = Math.floor(Date.now() / (1000 * 60 * 60 * 24 * 7));
-  const cacheKey = `lawn:zip:v4:${zip}:w${week}`;
+  const cacheKey = `lawn:zip:v5:${zip}:w${week}`;
   const degraded = (reason, status = null) => {
     // Fixed enumerated reason/status only: no credentials, addresses, prompts or provider bodies.
     console.warn(JSON.stringify({ event: "lawn-plan-provider-fallback", reason, status }));
     const plan = fallbackPlan(verified, new Date());
-    return res.status(200).json({ plan: { ...plan, location: locality, evidenceNotice: plan.evidenceNotice + " " + geoNotice }, degraded: true, geography: scope });
+    return res.status(200).json({ plan: { ...plan, mode: "regional-fallback", location: locality, evidenceNotice: plan.evidenceNotice + " " + geoNotice }, degraded: true, geography: scope });
   };
 
   try {
     const cached = await redis.get(cacheKey);
-    if (validPlan(cached) && cached.evidenceNotice === notice && cached.location === locality) return res.status(200).json({ plan: cached, cached: true, geography: scope });
+    if (validGeneratedCache(cached) && cached.evidenceNotice === notice && cached.location === locality) return res.status(200).json({ plan: cached, cached: true, geography: scope });
   } catch {}
 
   if (!process.env.ANTHROPIC_API_KEY) return degraded("missing-credential");
@@ -207,9 +208,8 @@ export default async function handler(req, res) {
       return degraded(reason, status);
     }
     const data = await response.json().catch(() => null);
-    if (!data || data.error) return degraded("invalid-provider-response");
-    if (data.stop_reason && data.stop_reason !== "end_turn") return degraded("incomplete-model-response");
-    if (data.content?.some(b => b.type === "web_search_tool_result" && b.content?.type === "web_search_tool_result_error")) return degraded("web-search-unavailable");
+    const evidence = inspectProvider(data);
+    if (evidence.reason) return degraded(evidence.reason);
 
     const fullText = (data.content || [])
       .filter(b => b.type === "text")
@@ -217,10 +217,23 @@ export default async function handler(req, res) {
       .join("\n");
 
     const plan = extractJSON(fullText);
-    if (!validPlan(plan)) return degraded("invalid-plan-shape");
+    if (!validGenerated(plan)) return degraded("invalid-plan-shape");
 
     // Strip citation tags and numeric references from every string field
-    const cleanPlan = stripCitations(plan);
+    const cleaned = stripCitations(plan);
+    if (!validGenerated(cleaned)) return degraded("invalid-plan-shape");
+    // Explicit projection prevents unexpected model fields from entering the cache or UI.
+    const cleanPlan = {
+      season: cleaned.season,
+      tasks: cleaned.tasks.map(t => ({ category: t.category, title: t.title, detail: t.detail, timing: t.timing, month: t.month, product: null })),
+      calendar: cleaned.calendar.map(t => ({ month: t.month, task: t.task, ...(Number.isInteger(t.intensity) ? { intensity: t.intensity } : {}) })),
+      tips: cleaned.tips,
+      insight: cleaned.insight,
+      urgentTask: cleaned.urgentTask,
+      mode: "generated-regional",
+      generatedAt: new Date().toISOString(),
+      searchResults: evidence.searchResults,
+    };
 
     // Enforce verified facts on the output: last line of defense against hallucination
     if (verified) {
@@ -240,6 +253,7 @@ export default async function handler(req, res) {
     delete cleanPlan.shareSlug;
     delete cleanPlan.shareUrl;
 
+    if (!validGeneratedCache(cleanPlan)) return degraded("invalid-plan-shape");
     // Do not automatically publish a street-address plan to a public URL.
     try { await redis.set(cacheKey, cleanPlan, { ex: 60 * 60 * 24 * 7 }); } catch {}
 
