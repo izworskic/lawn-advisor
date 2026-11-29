@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from "react";
 import MonthCalendar from "./MonthCalendar";
+import { validPlan, validGeneratedCache } from "../lib/lawn-plan-evidence.cjs";
 
 const TASK_ICONS = { fertilize:"🌿", mow:"🌱", water:"💧", overseed:"🌾", aerate:"⛏️", weed:"🍃", winterize:"❄️" };
 const TASK_COLORS = { fertilize:"#4a7c59", mow:"#7ab648", water:"#4a90d9", overseed:"#c17f24", aerate:"#8b5e3c", weed:"#c14a4a", winterize:"#6b7fa3" };
@@ -77,6 +78,8 @@ export default function LawnAdvisorTool({ defaultAddress = "" }) {
   const [error, setError] = useState(null);
   const [phase, setPhase] = useState("idle");
   const inputRef = useRef();
+  const activeRequest = useRef(null);
+  useEffect(() => () => { activeRequest.current?.abort(); activeRequest.current = null; }, []);
 
   useEffect(() => {
     if (inputRef.current && phase === "idle") inputRef.current.focus();
@@ -85,7 +88,10 @@ export default function LawnAdvisorTool({ defaultAddress = "" }) {
   const ready = isReadyToSubmit(address);
 
   const fetchPlan = async () => {
-    if (!ready) return;
+    if (!ready || activeRequest.current) return;
+    const request = new AbortController();
+    activeRequest.current = request;
+    const submittedZip = address.trim().match(/\b(\d{5})(?:-\d{4})?(?:\s*,?\s+(?:USA|US|U\.S\.A\.?|U\.S\.?|United States(?: of America)?))?\s*$/i)?.[1];
     setLoading(true);
     setError(null);
     setPhase("loading");
@@ -94,30 +100,32 @@ export default function LawnAdvisorTool({ defaultAddress = "" }) {
     try {
       const res = await fetch("/api/lawn-plan", {
         method: "POST",
+        signal: request.signal,
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ address: address.trim() }),
       });
       const data = await res.json();
-      if (data.error) throw new Error(data.error);
-      if (data.plan) {
-        setPlan(data.plan);
-        setPhase("result");
-        // Redirect to shareable plan URL so users can share/bookmark
-        if (data.plan.shareSlug && typeof window !== "undefined") {
-          window.history.pushState({}, "", `/plan/${data.plan.shareSlug}`);
-        }
-      } else {
-        throw new Error("No plan returned. Try again.");
-      }
+      if (activeRequest.current !== request || request.signal.aborted) return;
+      if (!res.ok) throw new Error(typeof data.error === "string" ? data.error : "Plan unavailable. Try again.");
+      const candidate = data.plan;
+      const modeOK = candidate?.mode === "regional-fallback" ? data.degraded === true && candidate.calendar?.length === 0 : validGeneratedCache(candidate);
+      if (!validPlan(candidate) || !modeOK || !candidate.location.endsWith(" " + submittedZip) || candidate.address || candidate.shareSlug || candidate.shareUrl || candidate.grade !== null) throw new Error("No verified regional plan for this ZIP. Try again.");
+      setPlan(candidate);
+      setPhase("result");
     } catch (e) {
-      setError(e.message || "Something went wrong.");
-      setPhase("idle");
+      if (activeRequest.current === request && !request.signal.aborted) {
+        setError(e.message || "Something went wrong.");
+        setPhase("idle");
+      }
     } finally {
-      setLoading(false);
+      if (activeRequest.current === request) {
+        activeRequest.current = null;
+        setLoading(false);
+      }
     }
   };
 
-  const reset = () => { setPlan(null); setAddress(""); setPhase("idle"); setError(null); };
+  const reset = () => { activeRequest.current?.abort(); activeRequest.current = null; setLoading(false); setPlan(null); setAddress(""); setPhase("idle"); setError(null); };
 
   // ZIP presence hint
   const showZipHint = address.trim().length > 8 && !hasZip(address);
@@ -135,8 +143,10 @@ export default function LawnAdvisorTool({ defaultAddress = "" }) {
                 autoComplete="postal-code"
                 aria-label="US ZIP code or address ending in ZIP"
                 value={address}
+                disabled={loading}
+                maxLength={250}
                 onChange={e => setAddress(e.target.value)}
-                onKeyDown={e => e.key === "Enter" && ready && fetchPlan()}
+                onKeyDown={e => { if (e.key === "Enter") { e.preventDefault(); if (ready && !loading) fetchPlan(); } }}
                 placeholder="48706 or Bay City, MI 48706"
                 style={{
                   width:"100%",
@@ -215,7 +225,11 @@ export default function LawnAdvisorTool({ defaultAddress = "" }) {
       {phase === "result" && plan && (
         <div className="fade-up" style={{ maxWidth:720, margin:"0 auto" }}>
 
-          {plan.evidenceNotice && <div role="status" className="card" style={{ marginBottom:16, borderLeft:"4px solid #c17f24", fontSize:14 }}>{plan.evidenceNotice}</div>}
+          <div role="status" className="card" style={{ marginBottom:16, borderLeft:"4px solid #c17f24", fontSize:14 }}>
+            <strong>{plan.mode === "generated-regional" ? "AI-generated regional draft" : "Regional reference fallback"}</strong>
+            <p>{plan.evidenceNotice}</p>
+            {plan.mode === "generated-regional" && <p>Generated {plan.generatedAt.slice(0, 10)} (UTC). Search returned {plan.searchResults} distinct result URL{plan.searchResults === 1 ? "" : "s"}; individual claims are not independently verified.</p>}
+          </div>
           {/* Location header */}
           <div className="card" style={{ background:"linear-gradient(135deg,#f0f9e8,#e8f5d0)", marginBottom:16 }}>
             <div style={{ display:"flex", justifyContent:"space-between", alignItems:"flex-start", flexWrap:"wrap", gap:10 }}>
@@ -264,7 +278,7 @@ export default function LawnAdvisorTool({ defaultAddress = "" }) {
           {/* Calendar */}
           {plan.calendar && plan.calendar.length > 0 && (
             <div className="card" style={{ marginBottom:16 }}>
-              <div className="section-label">Annual Care Calendar</div>
+              <div className="section-label">Indicative Annual Care Calendar</div>
               <MonthCalendar calendar={plan.calendar} />
             </div>
           )}
@@ -292,7 +306,7 @@ export default function LawnAdvisorTool({ defaultAddress = "" }) {
 
           <div style={{ textAlign:"center", marginTop:16 }}>
             <div style={{ fontSize:12, color:"var(--text-muted)", fontStyle:"italic", marginBottom:12 }}>
-              Research by <a href="https://chrisizworski.com">Chris Izworski</a> · Turfgrass science + MSU Extension + USDA zone data
+              Created by <a href="https://chrisizworski.com">Chris Izworski</a> · Confirm the draft with local Extension guidance
             </div>
             <button onClick={reset} className="btn btn-outline" style={{ fontSize:13 }}>← Check a Different ZIP</button>
           </div>
