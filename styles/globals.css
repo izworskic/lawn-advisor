@@ -348,3 +348,19 @@ h1, h2, h3, h4 { font-family: var(--font-display); line-height: 1.2; }
 @keyframes shimmer { 0%{background-position:200% center} 100%{background-position:-200% center} }
 @keyframes pulse { 0%,100%{opacity:.3;transform:scale(0.8)} 50%{opacity:1;transform:scale(1)} }
 .fade-up { animation: fadeUp 0.5s ease forwards; }
+
+/* Keep the Lawn Advisor content readable without clipping on narrow viewports. */
+.lawn-about-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:48px; align-items:center; }
+.lawn-about-grid > * { min-width:0; overflow-wrap:anywhere; }
+.lawn-plan-result .month-grid { grid-template-columns:repeat(12,minmax(0,1fr)); }
+@media(max-width:768px){
+ .lawn-about-grid { grid-template-columns:minmax(0,1fr); gap:24px; }
+ .lawn-plan-result .month-grid { grid-template-columns:repeat(6,minmax(0,1fr)); }
+}
+@media(max-width:480px){
+ .lawn-plan-result .card { padding:16px; }
+ .lawn-plan-task { padding:12px; }
+ .lawn-task-row { flex-wrap:wrap; }
+ .lawn-task-row > div { flex-basis:calc(100% - 42px)!important; }
+ .lawn-task-row > span:last-child { margin-left:34px; max-width:calc(100% - 34px)!important; }
+}
