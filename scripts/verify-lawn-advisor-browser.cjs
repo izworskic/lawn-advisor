@@ -32,7 +32,9 @@ const generated={...fallback,mode:"generated-regional",evidenceNotice:evidenceNo
    mode="wrong";await submit();await p.getByText(/No verified regional plan for this ZIP/).waitFor();assert.equal(posts,2);
    mode="bad";await submit();await p.getByText(/No verified regional plan for this ZIP/).waitFor();assert.equal(posts,3);
    mode="generated";await submit();await p.getByText("AI-generated regional draft",{exact:true}).waitFor();assert.equal(posts,4);await p.getByText(/Search returned 2 distinct result URLs/).waitFor();await p.getByText("Indicative Annual Care Calendar",{exact:true}).waitFor();
-   assert.equal(new URL(p.url()).pathname,"/");assert.deepEqual(errors,[]);assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+2),"horizontal overflow");
+   assert.equal(new URL(p.url()).pathname,"/");assert.deepEqual(errors,[]);const overflow=await p.evaluate(()=>({width:innerWidth,scrollWidth:document.documentElement.scrollWidth,offenders:[...document.querySelectorAll("main *,footer *,nav *")].filter(n=>{const r=n.getBoundingClientRect();return r.width>0&&(r.right>innerWidth+2||r.left< -2)&&getComputedStyle(n).position!=="absolute"}).slice(0,12).map(n=>({tag:n.tagName,className:String(n.className).slice(0,100),right:Math.round(n.getBoundingClientRect().right)}))}));
+   assert.ok(overflow.scrollWidth<=width+2,JSON.stringify(overflow));
+   assert.ok(await p.locator(".lawn-plan-result").evaluate(e=>e.scrollWidth<=e.clientWidth+2),"result content clipped");
    await p.screenshot({path:"artifacts/lawn-browser/lawn-"+width+".png"});await ctx.close();
   }
   console.log("Lawn browser: 360/390/768/1440 fallback, duplicate request prevention, foreign/malformed plan rejection and generated recovery");
