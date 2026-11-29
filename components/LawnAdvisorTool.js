@@ -108,9 +108,10 @@ export default function LawnAdvisorTool({ defaultAddress = "" }) {
       if (activeRequest.current !== request || request.signal.aborted) return;
       if (!res.ok) throw new Error(typeof data.error === "string" ? data.error : "Plan unavailable. Try again.");
       const candidate = data.plan;
-      const modeOK = candidate?.mode === "regional-fallback" ? data.degraded === true && candidate.calendar?.length === 0 : validGeneratedCache(candidate);
-      if (!validPlan(candidate) || !modeOK || !candidate.location.endsWith(" " + submittedZip) || candidate.address || candidate.shareSlug || candidate.shareUrl || candidate.grade !== null) throw new Error("No verified regional plan for this ZIP. Try again.");
-      setPlan(candidate);
+      const modeOK = candidate?.mode === "regional-fallback" ? data.degraded === true && candidate.calendar?.length === 0 : data.degraded !== true && validGeneratedCache(candidate);
+      const geographyOK = ["zip-reference", "city-reference", "postal-only"].includes(data.geography);
+      if (!validPlan(candidate) || !modeOK || !geographyOK || typeof candidate.evidenceNotice !== "string" || !candidate.evidenceNotice.includes("Regional planning guidance") || !candidate.location.endsWith(" " + submittedZip) || candidate.address || candidate.shareSlug || candidate.shareUrl || candidate.grade !== null) throw new Error("No verified regional plan for this ZIP. Try again.");
+      setPlan({ ...candidate, displayedFromCache: data.cached === true });
       setPhase("result");
     } catch (e) {
       if (activeRequest.current === request && !request.signal.aborted) {
@@ -226,7 +227,7 @@ export default function LawnAdvisorTool({ defaultAddress = "" }) {
         <div className="fade-up" style={{ maxWidth:720, margin:"0 auto" }}>
 
           <div role="status" className="card" style={{ marginBottom:16, borderLeft:"4px solid #c17f24", fontSize:14 }}>
-            <strong>{plan.mode === "generated-regional" ? "AI-generated regional draft" : "Regional reference fallback"}</strong>
+            <strong>{plan.mode === "generated-regional" ? (plan.displayedFromCache ? "Cached AI-generated regional draft" : "AI-generated regional draft") : "Regional reference fallback"}</strong>
             <p>{plan.evidenceNotice}</p>
             {plan.mode === "generated-regional" && <p>Generated {plan.generatedAt.slice(0, 10)} (UTC). Search returned {plan.searchResults} distinct result URL{plan.searchResults === 1 ? "" : "s"}; individual claims are not independently verified.</p>}
           </div>
