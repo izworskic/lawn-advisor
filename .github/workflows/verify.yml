@@ -24,3 +24,17 @@ jobs:
       - run: npm install --no-audit --no-fund
       - run: npm test
       - run: npm run build
+
+      - name: Install isolated browser test harness
+        run: npm install --prefix "$RUNNER_TEMP/lawn-browser" --no-save --package-lock=false playwright-core@1.57.0
+      - name: Check Lawn Advisor regional plan decisions at four widths
+        env:
+          PLAYWRIGHT_MODULE: ${{ runner.temp }}/lawn-browser/node_modules/playwright-core
+        run: node scripts/verify-lawn-advisor-browser.cjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: lawn-browser-screenshots
+          path: artifacts/lawn-browser/
+          if-no-files-found: ignore
+          retention-days: 7
