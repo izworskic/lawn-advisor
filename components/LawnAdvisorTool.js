@@ -30,10 +30,10 @@ function TaskCard({ task }) {
   const color = TASK_COLORS[task.category] || "var(--green-bright)";
   const icon = TASK_ICONS[task.category] || "✓";
   return (
-    <div className="task-card" style={{ borderLeftColor: color }}>
-      <div style={{ display:"flex", gap:12, alignItems:"flex-start" }}>
+    <div className="task-card lawn-plan-task" style={{ borderLeftColor: color }}>
+      <div className="lawn-task-row" style={{ display:"flex", gap:12, alignItems:"flex-start" }}>
         <span style={{ fontSize:22, marginTop:2 }}>{icon}</span>
-        <div style={{ flex:1 }}>
+        <div style={{ flex:1, minWidth:0, overflowWrap:"anywhere" }}>
           <div style={{ fontFamily:"var(--font-display)", fontWeight:700, fontSize:15, color:"var(--green-dark)", marginBottom:4 }}>{task.title}</div>
           <div style={{ fontSize:13, color:"var(--text-muted)", lineHeight:1.7 }}>{task.detail}</div>
           {task.product && (
@@ -48,7 +48,7 @@ function TaskCard({ task }) {
         </div>
         <span style={{
           background: color + "22", color, borderRadius:99,
-          fontSize:11, fontWeight:700, padding:"2px 10px", whiteSpace:"nowrap",
+          fontSize:11, fontWeight:700, padding:"2px 10px", whiteSpace:"normal", overflowWrap:"anywhere", maxWidth:"40%",
           fontFamily:"var(--font-body)",
         }}>{task.timing}</span>
       </div>
@@ -224,7 +224,7 @@ export default function LawnAdvisorTool({ defaultAddress = "" }) {
       )}
 
       {phase === "result" && plan && (
-        <div className="fade-up" style={{ maxWidth:720, margin:"0 auto" }}>
+        <div className="fade-up lawn-plan-result" style={{ maxWidth:720, margin:"0 auto", overflowWrap:"anywhere" }}>
 
           <div role="status" className="card" style={{ marginBottom:16, borderLeft:"4px solid #c17f24", fontSize:14 }}>
             <strong>{plan.mode === "generated-regional" ? (plan.displayedFromCache ? "Cached AI-generated regional draft" : "AI-generated regional draft") : "Regional reference fallback"}</strong>
