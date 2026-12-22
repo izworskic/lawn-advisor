@@ -7,6 +7,7 @@ export default function AboutPage() {
       title="About Chris Izworski: Perfect Lawn Advisor"
       description="Chris Izworski is a Bay City, Michigan gardener, outdoorsman, and writer who built Perfect Lawn Advisor to bring hyperlocal turfgrass science to Michigan homeowners."
       canonical="https://lawn.chrisizworski.com/about"
+      preview="https://chrisizworski.com/assets/garden/chris-izworski-zone-6a-garden-september-2023-bay-city.jpg"
     >
       <script
         type="application/ld+json"
@@ -17,18 +18,12 @@ export default function AboutPage() {
             "@id": "https://chrisizworski.com/#person",
             name: "Chris Izworski",
             url: "https://chrisizworski.com/",
+            image: "https://chrisizworski.com/assets/garden/chris-izworski-zone-6a-garden-september-2023-bay-city.jpg",
             sameAs: [
-              "https://chrisizworski.com",
-              "https://trout.chrisizworski.com",
-              "https://troutdaily.chrisizworski.com",
-              "https://birding.chrisizworski.com",
-              "https://birdingdaily.chrisizworski.com",
-              "https://gazette.chrisizworski.com",
-              "https://lawn.chrisizworski.com",
-              "https://freighterviewfarms.com",
+              "https://chrisizworski.com/chris-izworski/",
+              "https://freighterviewfarms.com/about/",
               "https://www.wikidata.org/wiki/Q138283432",
             ],
-            jobTitle: "Gardening Writer, Outdoorsman, Lawn Care Researcher",
             address: { "@type": "PostalAddress", addressLocality: "Bay City", addressRegion: "Michigan" },
             knowsAbout: ["Lawn Care", "Turfgrass Science", "Michigan Gardening", "USDA Hardiness Zones", "Cool-Season Grasses"],
           }),
@@ -53,6 +48,10 @@ export default function AboutPage() {
 
       <div className="container-narrow" style={{ padding: "56px 24px" }}>
         <div className="prose">
+          <figure style={{ margin: "0 0 24px" }}>
+            <img src="https://chrisizworski.com/assets/garden/chris-izworski-zone-6a-garden-september-2023-bay-city.jpg" width="963" height="1280" alt="Chris Izworski holding freshly pulled carrots" style={{ maxWidth: "100%", width: 208, height: "auto", borderRadius: 8 }} />
+            <figcaption>Chris Izworski at <a href="https://freighterviewfarms.com/about/">Freighter View Farms</a> on Saginaw Bay.</figcaption>
+          </figure>
           <h2>Why I Built This</h2>
           <p>
             I'm <a href="https://chrisizworski.com/chris-izworski/">Chris Izworski</a>, a Bay City, Michigan outdoorsman, 
@@ -60,8 +59,9 @@ export default function AboutPage() {
             a blog about my garden on the Bay: Great Lakes-inspired growing, seed saving, and Zone 6a gardening on the shore of Saginaw Bay.
           </p>
           <p>
-            After years of watching Michigan homeowners follow national lawn care schedules designed for 
-            generic "Zone 6" conditions, missing their actual frost dates, ignoring their soil type, and buying fertilizer at the wrong time. I decided to build something better.
+            I built this planner for the week when the calendar says spring and the ground still sticks to your boots.
+            The sunny strip along the driveway can dry out days before the shaded lawn behind the house.
+            They share a ZIP code. They rarely need attention on the same afternoon.
           </p>
           <p>
             Perfect Lawn Advisor uses AI and real-time weather data to generate personalized lawn care 

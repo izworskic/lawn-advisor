@@ -4,7 +4,7 @@ import ToolNetworkLinks from "./ToolNetworkLinks";
 
 const CURRENT_YEAR = new Date().getFullYear();
 
-export default function Layout({ children, title, description, canonical }) {
+export default function Layout({ children, title, description, canonical, preview = "https://lawn.chrisizworski.com/og-image.jpg" }) {
   const pageTitle = title ? `${title} | Perfect Lawn Advisor` : "Perfect Lawn Advisor: Hyperlocal Lawn Care by ZIP Code";
   const pageDesc = description || "Regional lawn care guidance by ZIP code, with city climate and turf references where available. Verify actual lawn conditions.";
 
@@ -24,7 +24,8 @@ export default function Layout({ children, title, description, canonical }) {
         <meta property="og:description" content={pageDesc} />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={canonical || "https://lawn.chrisizworski.com"} />
-        <meta property="og:image" content="https://lawn.chrisizworski.com/og-image.jpg" />
+        <meta property="og:image" content={preview} />
+        <meta name="twitter:image" content={preview} />
 
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={pageTitle} />
