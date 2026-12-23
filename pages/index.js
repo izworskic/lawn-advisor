@@ -3,6 +3,8 @@ import LawnAdvisorTool from "../components/LawnAdvisorTool";
 import Link from "next/link";
 import { PRODUCTS, PRICE_LABEL } from "../data/products";
 
+const toolImage = { url: "https://chrisizworski.com/assets/garden/chris-izworski-garden-scene-6.jpg", width: 798, height: 601, alt: "A green garden in summer" };
+
 const CURRENT_MONTH = new Date().getMonth();
 
 const SEASON_MAP = {
@@ -16,10 +18,17 @@ const NOW_PRODUCTS = PRODUCTS.filter(p => p.season.includes(CURRENT_SEASON)).sli
 export default function HomePage() {
   return (
     <Layout
+      preview={toolImage.url}
+      picture={toolImage}
       title="Personalized Lawn Care Plan by Address"
       description="Enter a US ZIP code for regional lawn planning guidance, typical grass and soil context where available, and conditional seasonal tasks."
       canonical="https://lawn.chrisizworski.com"
     >
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+          "@context": "https://schema.org", "@type": "WebPage", url: "https://lawn.chrisizworski.com",
+          primaryImageOfPage: { "@type": "ImageObject", url: toolImage.url, width: toolImage.width, height: toolImage.height, caption: toolImage.alt },
+          author: { "@id": "https://chrisizworski.com/#person" }
+        }) }} />
       {/* Schema: SoftwareApplication */}
       <script
         type="application/ld+json"
@@ -306,6 +315,11 @@ export default function HomePage() {
           </div>
         </div>
       </section>
+      <figure style={{maxWidth:480, width:"92%", margin:"2rem auto", fontSize:"0.9rem", lineHeight:1.5}}>
+        <img src={toolImage.url} width={798} height={601} loading="lazy" decoding="async"
+          style={{display:"block", width:"100%", height:"auto", borderRadius:8, marginBottom:8}} alt="A green garden in summer" />
+        <figcaption>A summer garden at Freighter View Farms. Photograph by Chris Izworski.</figcaption>
+      </figure>
     </Layout>
   );
 }
