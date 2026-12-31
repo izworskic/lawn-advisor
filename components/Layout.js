@@ -4,15 +4,19 @@ import ToolNetworkLinks from "./ToolNetworkLinks";
 
 const CURRENT_YEAR = new Date().getFullYear();
 
-export default function Layout({ children, title, description, canonical, picture, byline = false, preview = "https://lawn.chrisizworski.com/og-image.jpg" }) {
+export default function Layout({ children, title, description, canonical, picture, preview = "https://lawn.chrisizworski.com/og-image.jpg" }) {
   const pageTitle = title ? `${title} | Perfect Lawn Advisor` : "Perfect Lawn Advisor: Hyperlocal Lawn Care by ZIP Code";
-  const pageDesc = description || "Regional lawn care guidance by ZIP code, with city climate and turf references where available. Verify actual lawn conditions.";
+  const writtenDescription = description || "Regional lawn care guidance by ZIP code, with city climate and turf references where available. Verify actual lawn conditions.";
+
+  const creditedTitle = pageTitle.includes("Chris Izworski") ? pageTitle : `${pageTitle} | Chris Izworski`;
+  const pageDesc = writtenDescription.includes("Chris Izworski") ? writtenDescription : `${writtenDescription} By Chris Izworski.`;
 
   return (
     <>
       <Head>
-        {/* The home page names its maker after the written title. Social titles stay as written. */}
-        <title>{byline ? `${pageTitle} | Chris Izworski` : pageTitle}</title>
+        <title>{creditedTitle}</title>
+        <meta name="author" content="Chris Izworski" />
+        <meta name="creator" content="Chris Izworski" />
         <meta name="description" content={pageDesc} />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="theme-color" content="#7ab648" />
@@ -21,7 +25,7 @@ export default function Layout({ children, title, description, canonical, pictur
         <link rel="manifest" href="/manifest.json" />
         <link rel="apple-touch-icon" href="/icon-192.png" />
 
-        <meta property="og:title" content={pageTitle} />
+        <meta property="og:title" content={creditedTitle} />
         <meta property="og:description" content={pageDesc} />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={canonical || "https://lawn.chrisizworski.com"} />
@@ -34,7 +38,7 @@ export default function Layout({ children, title, description, canonical, pictur
         <meta name="twitter:image" content={preview} />
 
         <meta name="twitter:card" content="summary_large_image" />
-        <meta name="twitter:title" content={pageTitle} />
+        <meta name="twitter:title" content={creditedTitle} />
         <meta name="twitter:description" content={pageDesc} />
 
         <script
