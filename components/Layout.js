@@ -4,14 +4,15 @@ import ToolNetworkLinks from "./ToolNetworkLinks";
 
 const CURRENT_YEAR = new Date().getFullYear();
 
-export default function Layout({ children, title, description, canonical, picture, preview = "https://lawn.chrisizworski.com/og-image.jpg" }) {
+export default function Layout({ children, title, description, canonical, picture, byline = false, preview = "https://lawn.chrisizworski.com/og-image.jpg" }) {
   const pageTitle = title ? `${title} | Perfect Lawn Advisor` : "Perfect Lawn Advisor: Hyperlocal Lawn Care by ZIP Code";
   const pageDesc = description || "Regional lawn care guidance by ZIP code, with city climate and turf references where available. Verify actual lawn conditions.";
 
   return (
     <>
       <Head>
-        <title>{pageTitle}</title>
+        {/* The home page names its maker after the written title. Social titles stay as written. */}
+        <title>{byline ? `${pageTitle} | Chris Izworski` : pageTitle}</title>
         <meta name="description" content={pageDesc} />
         <meta name="viewport" content="width=device-width, initial-scale=1" />
         <meta name="theme-color" content="#7ab648" />

@@ -17,6 +17,11 @@ assert.ok(
   layout.includes('`${title} | Perfect Lawn Advisor`'),
   "layout must append the concise site name to page titles",
 );
+assert.ok(
+  layout.includes('<title>{byline ? `${pageTitle} | Chris Izworski` : pageTitle}</title>') && /title="Personalized Lawn Care Plan by Address"\s+byline\b/.test(homepage),
+  "the home page title must name its maker after the written title",
+);
+assert.ok(layout.includes('property="og:title" content={pageTitle}') && layout.includes('name="twitter:title" content={pageTitle}'), "social titles stay as written");
 
 assert.ok(layout.includes('rel="author" href="https://chrisizworski.com/chris-izworski/"'), "layout needs canonical author link");
 assert.ok(layout.includes('"@id": "https://chrisizworski.com/#person"'), "layout needs canonical Person ID");

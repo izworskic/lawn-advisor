@@ -21,6 +21,7 @@ export default function HomePage() {
       preview={toolImage.url}
       picture={toolImage}
       title="Personalized Lawn Care Plan by Address"
+      byline
       description="Enter a US ZIP code for regional lawn planning guidance, typical grass and soil context where available, and conditional seasonal tasks."
       canonical="https://lawn.chrisizworski.com"
     >
