@@ -31,13 +31,12 @@ export default function SharedPlan({ plan, slug, notFound }) {
   const ogImage = `https://lawn.chrisizworski.com/api/og?slug=${slug}`;
 
   return (
-    <Layout title={title} description={description} canonical={canonical}>
+    <Layout title={title} description={description} canonical={canonical}
+      xCard={{ url: ogImage, alt: "Shared lawn plan showing the lawn grade, location and recommended task. Planner by Chris Izworski." }}>
       <Head>
         <meta property="og:image" content={ogImage} />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
-        <meta name="twitter:image" content={ogImage} />
-        <meta name="twitter:card" content="summary_large_image" />
       </Head>
 
       <script
