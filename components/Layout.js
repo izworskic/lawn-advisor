@@ -33,9 +33,9 @@ export default function Layout({ children, title, description, canonical, pictur
         {picture && <meta property="og:image:width" content={String(picture.width)} />}
         {picture && <meta property="og:image:height" content={String(picture.height)} />}
         {picture && <meta property="og:image:alt" content={picture.alt} />}
-        {picture && <meta name="twitter:image:alt" content={picture.alt} />}
+        <meta name="twitter:image:alt" content={"A green garden in summer. Page by Chris Izworski."} />
         {picture && <meta name="robots" content="max-image-preview:large" />}
-        <meta name="twitter:image" content={preview} />
+        <meta name="twitter:image" content={"https://chrisizworski.com/assets/x-cards/personalized-lawn-care-plan-by-address-43fd19ba-chris-izworski.jpg"} />
 
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:title" content={creditedTitle} />
