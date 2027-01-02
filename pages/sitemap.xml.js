@@ -1,3 +1,4 @@
+import figures from "../data/lawn-figures.json";
 import { MICHIGAN_CITIES } from "../data/michigan-cities";
 import { ARTICLES } from "../data/articles";
 
@@ -31,9 +32,9 @@ export async function getServerSideProps({ res }) {
   const all = [...staticPages, ...articlePages, ...cityPages];
 
   const xml = `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${all.map(p => `  <url>
-    <loc>${p.url}</loc>
+    <loc>${p.url}</loc>${figures[p.url] ? "<image:image><image:loc>"+figures[p.url].url+"</image:loc></image:image>" : ""}
     <lastmod>${today}</lastmod>
     <changefreq>${p.freq}</changefreq>
     <priority>${p.priority}</priority>

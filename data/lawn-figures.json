@@ -1,0 +1,268 @@
+{
+  "https://lawn.chrisizworski.com/lawn-guide/michigan/bay-city": {
+    "url": "https://lawn.chrisizworski.com/guide-figures/bay-city.png",
+    "width": 1440,
+    "height": 810,
+    "caption": "Compare the two nearest city guides with Bay City (zone 6a). Distances use city points. Check your own soil and grass before following another city’s calendar.",
+    "alt": "Straight-line miles · guide zones. From Bay City. Saginaw · 6a, 12.1 mi. Midland · 6a, 17.1 mi."
+  },
+  "https://lawn.chrisizworski.com/lawn-guide/michigan/saginaw": {
+    "url": "https://lawn.chrisizworski.com/guide-figures/saginaw.png",
+    "width": 1440,
+    "height": 810,
+    "caption": "Compare the two nearest city guides with Saginaw (zone 6a). Distances use city points. Check your own soil and grass before following another city’s calendar.",
+    "alt": "Straight-line miles · guide zones. From Saginaw. Bay City · 6a, 12.1 mi. Midland · 6a, 19.2 mi."
+  },
+  "https://lawn.chrisizworski.com/lawn-guide/michigan/midland": {
+    "url": "https://lawn.chrisizworski.com/guide-figures/midland.png",
+    "width": 1440,
+    "height": 810,
+    "caption": "Compare the two nearest city guides with Midland (zone 6a). Distances use city points. Check your own soil and grass before following another city’s calendar.",
+    "alt": "Straight-line miles · guide zones. From Midland. Bay City · 6a, 17.1 mi. Saginaw · 6a, 19.2 mi."
+  },
+  "https://lawn.chrisizworski.com/lawn-guide/michigan/traverse-city": {
+    "url": "https://lawn.chrisizworski.com/guide-figures/traverse-city.png",
+    "width": 1440,
+    "height": 810,
+    "caption": "Compare the two nearest city guides with Traverse City (zone 6a). Distances use city points. Check your own soil and grass before following another city’s calendar.",
+    "alt": "Straight-line miles · guide zones. From Traverse City. Cadillac · 6a, 36.9 mi. Bay Harbor · 6a, 49.7 mi."
+  },
+  "https://lawn.chrisizworski.com/lawn-guide/michigan/mount-pleasant": {
+    "url": "https://lawn.chrisizworski.com/guide-figures/mount-pleasant.png",
+    "width": 1440,
+    "height": 810,
+    "caption": "Compare the two nearest city guides with Mount Pleasant (zone 6a). Distances use city points. Check your own soil and grass before following another city’s calendar.",
+    "alt": "Straight-line miles · guide zones. From Mount Pleasant. Midland · 6a, 27 mi. Big Rapids · 6a, 36.2 mi."
+  },
+  "https://lawn.chrisizworski.com/lawn-guide/michigan/big-rapids": {
+    "url": "https://lawn.chrisizworski.com/guide-figures/big-rapids.png",
+    "width": 1440,
+    "height": 810,
+    "caption": "Compare the two nearest city guides with Big Rapids (zone 6a). Distances use city points. Check your own soil and grass before following another city’s calendar.",
+    "alt": "Straight-line miles · guide zones. From Big Rapids. Mount Pleasant · 6a, 36.2 mi. Cadillac · 6a, 38.2 mi."
+  },
+  "https://lawn.chrisizworski.com/lawn-guide/michigan/cadillac": {
+    "url": "https://lawn.chrisizworski.com/guide-figures/cadillac.png",
+    "width": 1440,
+    "height": 810,
+    "caption": "Compare the two nearest city guides with Cadillac (zone 6a). Distances use city points. Check your own soil and grass before following another city’s calendar.",
+    "alt": "Straight-line miles · guide zones. From Cadillac. Houghton Lake · 6a, 31.5 mi. Traverse City · 6a, 36.9 mi."
+  },
+  "https://lawn.chrisizworski.com/lawn-guide/michigan/west-branch": {
+    "url": "https://lawn.chrisizworski.com/guide-figures/west-branch.png",
+    "width": 1440,
+    "height": 810,
+    "caption": "Compare the two nearest city guides with West Branch (zone 6a). Distances use city points. Check your own soil and grass before following another city’s calendar.",
+    "alt": "Straight-line miles · guide zones. From West Branch. Houghton Lake · 6a, 26.4 mi. Midland · 6a, 45.6 mi."
+  },
+  "https://lawn.chrisizworski.com/lawn-guide/michigan/gaylord": {
+    "url": "https://lawn.chrisizworski.com/guide-figures/gaylord.png",
+    "width": 1440,
+    "height": 810,
+    "caption": "Compare the two nearest city guides with Gaylord (zone 5b). Distances use city points. Check your own soil and grass before following another city’s calendar.",
+    "alt": "Straight-line miles · guide zones. From Gaylord. Bay Harbor · 6a, 26.8 mi. Petoskey · 6a, 27.8 mi."
+  },
+  "https://lawn.chrisizworski.com/lawn-guide/michigan/petoskey": {
+    "url": "https://lawn.chrisizworski.com/guide-figures/petoskey.png",
+    "width": 1440,
+    "height": 810,
+    "caption": "Compare the two nearest city guides with Petoskey (zone 6a). Distances use city points. Check your own soil and grass before following another city’s calendar.",
+    "alt": "Straight-line miles · guide zones. From Petoskey. Bay Harbor · 6a, 3.7 mi. Gaylord · 5b, 27.8 mi."
+  },
+  "https://lawn.chrisizworski.com/lawn-guide/michigan/cheboygan": {
+    "url": "https://lawn.chrisizworski.com/guide-figures/cheboygan.png",
+    "width": 1440,
+    "height": 810,
+    "caption": "Compare the two nearest city guides with Cheboygan (zone 5b). Distances use city points. Check your own soil and grass before following another city’s calendar.",
+    "alt": "Straight-line miles · guide zones. From Cheboygan. Petoskey · 6a, 30.2 mi. Bay Harbor · 6a, 33.9 mi."
+  },
+  "https://lawn.chrisizworski.com/lawn-guide/michigan/alpena": {
+    "url": "https://lawn.chrisizworski.com/guide-figures/alpena.png",
+    "width": 1440,
+    "height": 810,
+    "caption": "Compare the two nearest city guides with Alpena (zone 5b). Distances use city points. Check your own soil and grass before following another city’s calendar.",
+    "alt": "Straight-line miles · guide zones. From Alpena. Gaylord · 5b, 60.6 mi. Cheboygan · 5b, 64.9 mi."
+  },
+  "https://lawn.chrisizworski.com/lawn-guide/michigan/grand-rapids": {
+    "url": "https://lawn.chrisizworski.com/guide-figures/grand-rapids.png",
+    "width": 1440,
+    "height": 810,
+    "caption": "Compare the two nearest city guides with Grand Rapids (zone 6b). Distances use city points. Check your own soil and grass before following another city’s calendar.",
+    "alt": "Straight-line miles · guide zones. From Grand Rapids. Holland · 6b, 25.2 mi. Muskegon · 6b, 34.7 mi."
+  },
+  "https://lawn.chrisizworski.com/lawn-guide/michigan/lansing": {
+    "url": "https://lawn.chrisizworski.com/guide-figures/lansing.png",
+    "width": 1440,
+    "height": 810,
+    "caption": "Compare the two nearest city guides with Lansing (zone 6b). Distances use city points. Check your own soil and grass before following another city’s calendar.",
+    "alt": "Straight-line miles · guide zones. From Lansing. Owosso · 6b, 26.3 mi. Jackson · 6b, 34.7 mi."
+  },
+  "https://lawn.chrisizworski.com/lawn-guide/michigan/ann-arbor": {
+    "url": "https://lawn.chrisizworski.com/guide-figures/ann-arbor.png",
+    "width": 1440,
+    "height": 810,
+    "caption": "Compare the two nearest city guides with Ann Arbor (zone 6b). Distances use city points. Check your own soil and grass before following another city’s calendar.",
+    "alt": "Straight-line miles · guide zones. From Ann Arbor. Jackson · 6b, 33.9 mi. Flint · 6b, 50.5 mi."
+  },
+  "https://lawn.chrisizworski.com/lawn-guide/michigan/kalamazoo": {
+    "url": "https://lawn.chrisizworski.com/guide-figures/kalamazoo.png",
+    "width": 1440,
+    "height": 810,
+    "caption": "Compare the two nearest city guides with Kalamazoo (zone 6b). Distances use city points. Check your own soil and grass before following another city’s calendar.",
+    "alt": "Straight-line miles · guide zones. From Kalamazoo. Battle Creek · 6b, 20.5 mi. Holland · 6b, 43.5 mi."
+  },
+  "https://lawn.chrisizworski.com/lawn-guide/michigan/flint": {
+    "url": "https://lawn.chrisizworski.com/guide-figures/flint.png",
+    "width": 1440,
+    "height": 810,
+    "caption": "Compare the two nearest city guides with Flint (zone 6b). Distances use city points. Check your own soil and grass before following another city’s calendar.",
+    "alt": "Straight-line miles · guide zones. From Flint. Owosso · 6b, 24.3 mi. Saginaw · 6a, 31.2 mi."
+  },
+  "https://lawn.chrisizworski.com/lawn-guide/michigan/muskegon": {
+    "url": "https://lawn.chrisizworski.com/guide-figures/muskegon.png",
+    "width": 1440,
+    "height": 810,
+    "caption": "Compare the two nearest city guides with Muskegon (zone 6b). Distances use city points. Check your own soil and grass before following another city’s calendar.",
+    "alt": "Straight-line miles · guide zones. From Muskegon. Holland · 6b, 31.2 mi. Grand Rapids · 6b, 34.7 mi."
+  },
+  "https://lawn.chrisizworski.com/lawn-guide/michigan/holland": {
+    "url": "https://lawn.chrisizworski.com/guide-figures/holland.png",
+    "width": 1440,
+    "height": 810,
+    "caption": "Compare the two nearest city guides with Holland (zone 6b). Distances use city points. Check your own soil and grass before following another city’s calendar.",
+    "alt": "Straight-line miles · guide zones. From Holland. Grand Rapids · 6b, 25.2 mi. Muskegon · 6b, 31.2 mi."
+  },
+  "https://lawn.chrisizworski.com/lawn-guide/michigan/jackson": {
+    "url": "https://lawn.chrisizworski.com/guide-figures/jackson.png",
+    "width": 1440,
+    "height": 810,
+    "caption": "Compare the two nearest city guides with Jackson (zone 6b). Distances use city points. Check your own soil and grass before following another city’s calendar.",
+    "alt": "Straight-line miles · guide zones. From Jackson. Ann Arbor · 6b, 33.9 mi. Lansing · 6b, 34.7 mi."
+  },
+  "https://lawn.chrisizworski.com/lawn-guide/michigan/battle-creek": {
+    "url": "https://lawn.chrisizworski.com/guide-figures/battle-creek.png",
+    "width": 1440,
+    "height": 810,
+    "caption": "Compare the two nearest city guides with Battle Creek (zone 6b). Distances use city points. Check your own soil and grass before following another city’s calendar.",
+    "alt": "Straight-line miles · guide zones. From Battle Creek. Kalamazoo · 6b, 20.5 mi. Jackson · 6b, 40.3 mi."
+  },
+  "https://lawn.chrisizworski.com/lawn-guide/michigan/bay-harbor": {
+    "url": "https://lawn.chrisizworski.com/guide-figures/bay-harbor.png",
+    "width": 1440,
+    "height": 810,
+    "caption": "Compare the two nearest city guides with Bay Harbor (zone 6a). Distances use city points. Check your own soil and grass before following another city’s calendar.",
+    "alt": "Straight-line miles · guide zones. From Bay Harbor. Petoskey · 6a, 3.7 mi. Gaylord · 5b, 26.8 mi."
+  },
+  "https://lawn.chrisizworski.com/lawn-guide/michigan/ludington": {
+    "url": "https://lawn.chrisizworski.com/guide-figures/ludington.png",
+    "width": 1440,
+    "height": 810,
+    "caption": "Compare the two nearest city guides with Ludington (zone 6b). Distances use city points. Check your own soil and grass before following another city’s calendar.",
+    "alt": "Straight-line miles · guide zones. From Ludington. Manistee · 6a, 21.1 mi. Muskegon · 6b, 50.8 mi."
+  },
+  "https://lawn.chrisizworski.com/lawn-guide/michigan/manistee": {
+    "url": "https://lawn.chrisizworski.com/guide-figures/manistee.png",
+    "width": 1440,
+    "height": 810,
+    "caption": "Compare the two nearest city guides with Manistee (zone 6a). Distances use city points. Check your own soil and grass before following another city’s calendar.",
+    "alt": "Straight-line miles · guide zones. From Manistee. Ludington · 6b, 21.1 mi. Cadillac · 6a, 45.5 mi."
+  },
+  "https://lawn.chrisizworski.com/lawn-guide/michigan/owosso": {
+    "url": "https://lawn.chrisizworski.com/guide-figures/owosso.png",
+    "width": 1440,
+    "height": 810,
+    "caption": "Compare the two nearest city guides with Owosso (zone 6b). Distances use city points. Check your own soil and grass before following another city’s calendar.",
+    "alt": "Straight-line miles · guide zones. From Owosso. Flint · 6b, 24.3 mi. Lansing · 6b, 26.3 mi."
+  },
+  "https://lawn.chrisizworski.com/lawn-guide/michigan/houghton-lake": {
+    "url": "https://lawn.chrisizworski.com/guide-figures/houghton-lake.png",
+    "width": 1440,
+    "height": 810,
+    "caption": "Compare the two nearest city guides with Houghton Lake (zone 6a). Distances use city points. Check your own soil and grass before following another city’s calendar.",
+    "alt": "Straight-line miles · guide zones. From Houghton Lake. West Branch · 6a, 26.4 mi. Cadillac · 6a, 31.5 mi."
+  },
+  "https://lawn.chrisizworski.com/lawn-guide/michigan/marquette": {
+    "url": "https://lawn.chrisizworski.com/guide-figures/marquette.png",
+    "width": 1440,
+    "height": 810,
+    "caption": "Compare the two nearest city guides with Marquette (zone 5a). Distances use city points. Check your own soil and grass before following another city’s calendar.",
+    "alt": "Straight-line miles · guide zones. From Marquette. Escanaba · 5b, 57.5 mi. Iron Mountain · 5a, 59.4 mi."
+  },
+  "https://lawn.chrisizworski.com/lawn-guide/michigan/iron-mountain": {
+    "url": "https://lawn.chrisizworski.com/guide-figures/iron-mountain.png",
+    "width": 1440,
+    "height": 810,
+    "caption": "Compare the two nearest city guides with Iron Mountain (zone 5a). Distances use city points. Check your own soil and grass before following another city’s calendar.",
+    "alt": "Straight-line miles · guide zones. From Iron Mountain. Escanaba · 5b, 49 mi. Marquette · 5a, 59.4 mi."
+  },
+  "https://lawn.chrisizworski.com/lawn-guide/michigan/escanaba": {
+    "url": "https://lawn.chrisizworski.com/guide-figures/escanaba.png",
+    "width": 1440,
+    "height": 810,
+    "caption": "Compare the two nearest city guides with Escanaba (zone 5b). Distances use city points. Check your own soil and grass before following another city’s calendar.",
+    "alt": "Straight-line miles · guide zones. From Escanaba. Iron Mountain · 5a, 49 mi. Marquette · 5a, 57.5 mi."
+  },
+  "https://lawn.chrisizworski.com/lawn-guide/michigan/sault-sainte-marie": {
+    "url": "https://lawn.chrisizworski.com/guide-figures/sault-sainte-marie.png",
+    "width": 1440,
+    "height": 810,
+    "caption": "Compare the two nearest city guides with Sault Sainte Marie (zone 5a). Distances use city points. Check your own soil and grass before following another city’s calendar.",
+    "alt": "Straight-line miles · guide zones. From Sault Sainte Marie. Cheboygan · 5b, 58.4 mi. Petoskey · 6a, 82.8 mi."
+  },
+  "https://lawn.chrisizworski.com/lawn-guide/michigan": {
+    "url": "https://lawn.chrisizworski.com/guide-figures/michigan.png",
+    "width": 1440,
+    "height": 810,
+    "caption": "Each city counts once. These bars show where the guide has entries, regardless of the land area in each zone.",
+    "alt": "Guide coverage. Michigan guides by zone. 5a and 5b, 7 cities. 6a and 6b, 23 cities."
+  },
+  "https://lawn.chrisizworski.com/lawn-guide": {
+    "url": "https://lawn.chrisizworski.com/guide-figures/lawn-guide.png",
+    "width": 1440,
+    "height": 810,
+    "caption": "A total can hide a difference. Record when the sun reaches your grass as well as how long it stays.",
+    "alt": "Worked example. Same hours, different sites. Sun from 8 am to 2 pm, 6 hours. Sun from noon to 6 pm, 6 hours."
+  },
+  "https://lawn.chrisizworski.com/articles": {
+    "url": "https://lawn.chrisizworski.com/guide-figures/articles.png",
+    "width": 1440,
+    "height": 810,
+    "caption": "Subtract the patio before using a coverage chart. Take out permanent beds the same way.",
+    "alt": "Worked example. How much is grass?. Yard · 40 × 60 ft, 2400 sq ft. After a 20 × 20 ft patio, 2000 sq ft."
+  },
+  "https://lawn.chrisizworski.com/articles/best-time-to-overseed-lawn": {
+    "url": "https://lawn.chrisizworski.com/guide-figures/best-time-to-overseed-lawn.png",
+    "width": 1440,
+    "height": 810,
+    "caption": "These example dates show how a two-week delay changes the time before frost. Check your own dates and seed instructions.",
+    "alt": "Worked example. Time for new grass. Sow Aug 25 · frost Oct 6, 42 days. Sow Sep 8 · frost Oct 6, 28 days."
+  },
+  "https://lawn.chrisizworski.com/articles/lawn-care-schedule-by-zone": {
+    "url": "https://lawn.chrisizworski.com/guide-figures/lawn-care-schedule-by-zone.png",
+    "width": 1440,
+    "height": 810,
+    "caption": "Even two half-month intervals can differ. Count elapsed days from the last task and check field conditions.",
+    "alt": "Worked example. Reading the calendar. Apr 15 to May 1, 16 days. May 1 to May 15, 14 days."
+  },
+  "https://lawn.chrisizworski.com/articles/pre-emergent-crabgrass-timing": {
+    "url": "https://lawn.chrisizworski.com/guide-figures/pre-emergent-crabgrass-timing.png",
+    "width": 1440,
+    "height": 810,
+    "caption": "At the same hour and depth, two parts of one yard can disagree. Keep the spots separate in your notes.",
+    "alt": "Worked example. Same date, two readings. Soil in a sunny strip, 56 °F. Soil beside a shaded fence, 49 °F."
+  },
+  "https://lawn.chrisizworski.com/articles/when-to-fertilize-lawn": {
+    "url": "https://lawn.chrisizworski.com/guide-figures/when-to-fertilize-lawn.png",
+    "width": 1440,
+    "height": 810,
+    "caption": "Measure at the same depth, location and hour before comparing readings. This example is for keeping records.",
+    "alt": "Worked example. Track the soil temperature. Monday morning, 47 °F. Thursday morning, 53 °F."
+  },
+  "https://lawn.chrisizworski.com/shop": {
+    "url": "https://lawn.chrisizworski.com/guide-figures/shop.png",
+    "width": 1440,
+    "height": 810,
+    "caption": "Compare cost per 1,000 square feet for equivalent products at the labeled coverage rate. The prices here are examples.",
+    "alt": "Worked example · per 1,000 sq ft. Compare coverage costs. $30 for 5,000 sq ft, 6 USD. $50 for 10,000 sq ft, 5 USD."
+  }
+}
