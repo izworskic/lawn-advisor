@@ -1,3 +1,4 @@
+import figures from "../data/lawn-figures.json";
 import Link from "next/link";
 import Head from "next/head";
 import ToolNetworkLinks from "./ToolNetworkLinks";
@@ -5,6 +6,11 @@ import ToolNetworkLinks from "./ToolNetworkLinks";
 const CURRENT_YEAR = new Date().getFullYear();
 
 export default function Layout({ children, title, description, canonical, picture, xCard, preview = "https://lawn.chrisizworski.com/og-image.jpg" }) {
+  const teaching = figures[canonical];
+  if (teaching) {
+    preview = teaching.url;
+    picture = teaching;
+  }
   const pageTitle = title ? `${title} | Perfect Lawn Advisor` : "Perfect Lawn Advisor: Hyperlocal Lawn Care by ZIP Code";
   const writtenDescription = description || "Regional lawn care guidance by ZIP code, with city climate and turf references where available. Verify actual lawn conditions.";
 
@@ -29,6 +35,13 @@ export default function Layout({ children, title, description, canonical, pictur
         <meta property="og:description" content={pageDesc} />
         <meta property="og:type" content="website" />
         <meta property="og:url" content={canonical || "https://lawn.chrisizworski.com"} />
+        {teaching && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify({
+          "@context":"https://schema.org", "@type":"WebPage", "@id":canonical+"#webpage", url:canonical,
+          name: creditedTitle, author: {"@id":"https://chrisizworski.com/#person"},
+          primaryImageOfPage: {"@type":"ImageObject","@id":teaching.url,contentUrl:teaching.url,
+            encodingFormat:"image/png", height:teaching.height, width:teaching.width, name:teaching.alt,
+            caption:teaching.caption, creditText:"Perfect Lawn Advisor"}
+        }) }} />}
         <meta property="og:image" content={preview} />
         {picture && <meta property="og:image:width" content={String(picture.width)} />}
         {picture && <meta property="og:image:height" content={String(picture.height)} />}
@@ -81,7 +94,18 @@ export default function Layout({ children, title, description, canonical, pictur
         </ul>
       </nav>
 
-      <main>{children}</main>
+      <main>{children}
+        {teaching && (
+          <figure data-lawn-figure="" style={{maxWidth:760, margin:"1.75rem auto", padding:"0 1rem", color:"#173e35"}}>
+            <a href={teaching.url}><img src={teaching.url} width={teaching.width} height={teaching.height}
+              alt={teaching.alt} loading="lazy" decoding="async" style={{display:"block",maxWidth:"100%",height:"auto"}} /></a>
+            <figcaption style={{background:"#f8f8ef",padding:"0 1rem 1rem",lineHeight:1.5,fontSize:"1rem"}}>
+              {teaching.caption} <small>Perfect Lawn Advisor · By <a style={{color:"#154c40",textDecoration:"underline"}}
+                href="https://chrisizworski.com/chris-izworski/">Chris Izworski</a></small>
+            </figcaption>
+          </figure>
+        )}
+      </main>
       <ToolNetworkLinks />
 
       <footer className="footer">
